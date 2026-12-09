@@ -1,3 +1,95 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报编辑台</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/">返回工作台</a>
+      <a href="/desk.html">编辑台</a>
+      <a href="/bulletin.html">公告栏</a>
+      <a href="/frontdesk.html">前台指引</a>
+      <a href="/review.html">接班核对</a>
+    </nav>
+    <main>
+      <h1>现场简报编辑台</h1>
+      <p class="hint">
+        公开字数规则：访客收到的正文只统计已获准的段落。标注为编辑区的配图说明既不占公开字数，
+        也不进入公告响应。正式发布按<strong>当班已经生效</strong>的公开字数上限执行。
+      </p>
+
+      <section aria-label="发布记录">
+        <h2>发布记录</h2>
+        <p id="revision" data-testid="revision">读取中…</p>
+        <p id="draft-info" data-testid="draft-info"></p>
+        <p id="limit-trace" data-testid="limit-trace"></p>
+        <div id="history" data-testid="history"></div>
+      </section>
+
+      <section aria-label="编辑并发布">
+        <label>
+          简报正文
+          <textarea id="draft" data-testid="draft" rows="7" cols="72"></textarea>
+        </label>
+        <p class="hint">
+          可用排版：<code>&lt;p&gt;</code>、<code>&lt;em&gt;</code>、<code>&lt;strong&gt;</code>、
+          <code>&lt;br&gt;</code>。编辑区配图说明用
+          <code>&lt;figcaption data-editor-only&gt;…&lt;/figcaption&gt;</code>；
+          可单独省略的段落用 <code>&lt;p data-optional&gt;…&lt;/p&gt;</code>。
+        </p>
+        <div class="actions">
+          <button id="use-old" data-testid="use-old" type="button">填入六字旧稿</button>
+          <button id="use-new" data-testid="use-new" type="button">填入九字新稿</button>
+        </div>
+
+        <p>
+          当班公开字数上限：<input id="limit" data-testid="limit" size="4" readonly /> 字
+        </p>
+        <form id="limit-form">
+          <label>
+            登记当班上限
+            <input id="limit-new" data-testid="limit-new" type="number" min="1" step="1" size="4" />
+          </label>
+          <button id="set-limit" data-testid="set-limit" type="submit">登记上限</button>
+        </form>
+
+        <div class="actions">
+          <button id="open" data-testid="open-record" type="button">重新打开公告列表</button>
+          <button id="save" data-testid="save" type="button">保存简报</button>
+          <button id="publish" data-testid="publish" type="button">正式发布</button>
+          <button id="reset" data-testid="reset" type="button">恢复示例办件</button>
+        </div>
+
+        <p id="status" data-testid="status" role="status"></p>
+        <p id="confirm" data-testid="confirm"></p>
+      </section>
+
+      <section aria-label="已发布简报">
+        <h2>已发布简报（访客视图）</h2>
+        <article id="published" data-testid="published" aria-label="已发布简报"></article>
+        <p id="published-note" data-testid="published-note"></p>
+        <p id="omitted" data-testid="omitted"></p>
+        <div id="projection" data-testid="projection"></div>
+      </section>
+
+      <section aria-label="编辑稿预览">
+        <h2>编辑稿按当班上限的预览（未发布）</h2>
+        <article id="preview" data-testid="preview" aria-label="编辑稿预览"></article>
+        <p id="preview-omitted" data-testid="preview-omitted"></p>
+        <div id="preview-projection" data-testid="preview-projection"></div>
+      </section>
+
+      <section aria-label="交接">
+        <h2>交接给接班同事</h2>
+        <p class="hint">交接链接带着同一办件的原稿、发布结果与前台提醒，另一个浏览器打开即可核对。</p>
+        <div class="actions">
+          <button id="handoff" data-testid="handoff" type="button">生成交接链接</button>
+        </div>
+        <textarea id="handoff-url" data-testid="handoff-url" rows="3" cols="72" readonly></textarea>
+      </section>
+    </main>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

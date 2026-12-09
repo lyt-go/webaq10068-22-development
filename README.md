@@ -16,6 +16,12 @@
 │   ├── src/domain/           每个模块独立数据计算与状态逻辑
 │   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出
 │   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化
+│   ├── bulletin-engine.mjs   公告公开投影：编辑区剔除 / 公开字数 / 可省略段
+│   ├── bulletin-store.mjs    公告办件落盘：原稿、发布结果、当班上限、前台采用
+│   ├── desk.html|js          现场简报编辑台
+│   ├── bulletin.html|js      公告栏（访客视图）
+│   ├── frontdesk.html|js     前台现场指引
+│   ├── review.html|js        接班核对（交接链接，另一个浏览器）
 │   └── vite.config.ts        dev server 配置（open: false，无 /api 代理）
 ├── .gitignore
 └── docker-compose.yml
@@ -30,6 +36,7 @@ npm run dev
 ```
 
 前端默认监听 `http://127.0.0.1:5173/`，dev server 不会自动打开浏览器，需要自己访问。
+现场简报相关页面：`/desk.html`、`/bulletin.html`、`/frontdesk.html`、`/review.html`。
 
 生产构建：
 
@@ -70,3 +77,20 @@ npm run build
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `script-guard-desk:entries` 这一项，或调用 `resetModule(模块)`。
+
+## 现场简报与公告公开字数
+
+`desk.html`（编辑台）、`bulletin.html`（公告栏）、`frontdesk.html`（前台指引）、
+`review.html`（接班核对）共用同一份公告办件，数据在 `localStorage` 的
+`field-bulletin:*` 键下；跨浏览器核对用编辑台生成的交接链接（`#case=` 交接包）。
+
+公开字数规则：
+
+- 只统计已获准的正文，允许的排版为 `<p>`、`<em>`、`<strong>`、`<br>`；
+- 标注为编辑区的配图说明（`<figcaption data-editor-only>`、`data-editor-only`、
+  `editor-caption`、`data-role="caption"` 等）整段剔除：不占公开字数，也不进入公告响应；
+- 正式发布与访客投影都按**当班已经生效**的上限 `field-bulletin:limit` 计算；
+- 超出上限时只整段省略明确标为可单独省略的段落（`<p data-optional>` 等），
+  绝不截断已获准正文；没有可省略的段落则拒绝发布；
+- 已发布正文在当前上限下超限时，公告栏与前台转为阻断态，不展示超限正文；
+- 发布结果保留编辑原稿全文与历史发布，供核对。

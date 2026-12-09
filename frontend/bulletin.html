@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>公告栏</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/desk.html">编辑台</a>
+      <a href="/bulletin.html">公告栏</a>
+      <a href="/frontdesk.html">前台指引</a>
+      <a href="/review.html">接班核对</a>
+    </nav>
+    <main>
+      <h1>公告栏</h1>
+      <p class="hint">访客在这里看到的只是正式发布后按当班上限生成的公开正文。</p>
+      <p id="meta" data-testid="meta"></p>
+      <article id="bulletin" data-testid="bulletin" aria-label="已发布公告"></article>
+      <p id="blocked" data-testid="blocked" hidden></p>
+      <section aria-label="核对">
+        <h2>核对信息</h2>
+        <p id="source" data-testid="source"></p>
+      </section>
+    </main>
+    <script type="module" src="./bulletin-page.js"></script>
+  </body>
+</html>

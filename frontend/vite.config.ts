@@ -19,7 +19,15 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    rollupOptions: { input: { app: 'index.html', desk: 'desk.html' } },
+    rollupOptions: {
+      input: {
+        app: 'index.html',
+        desk: 'desk.html',
+        bulletin: 'bulletin.html',
+        frontdesk: 'frontdesk.html',
+        review: 'review.html',
+      },
+    },
     sourcemap: process.env.INTERNAL_DEBUG === '1' ? 'hidden' : false,
   },
 })

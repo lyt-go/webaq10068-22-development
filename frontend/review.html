@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>接班核对</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/desk.html">编辑台</a>
+      <a href="/bulletin.html">公告栏</a>
+      <a href="/frontdesk.html">前台指引</a>
+      <a href="/review.html">接班核对</a>
+    </nav>
+    <main>
+      <h1>接班核对</h1>
+      <p class="hint">
+        接班同事用另一个浏览器打开交接链接，核对同一办件的原稿全文、前台采用的确切提醒、
+        访客实际收到的正文与 DOM。
+      </p>
+      <p id="source" data-testid="review-source"></p>
+      <table class="data-table">
+        <tbody>
+          <tr><th>原稿全文</th><td data-testid="review-draft-fulltext"></td></tr>
+          <tr><th>原稿字数</th><td data-testid="review-draft-chars"></td></tr>
+          <tr><th>当班公开字数上限</th><td data-testid="review-limit"></td></tr>
+          <tr><th>发布时上限</th><td data-testid="review-published-limit"></td></tr>
+          <tr><th>访客实际收到的内容</th><td data-testid="review-visitor-text"></td></tr>
+          <tr><th>访客公开字数</th><td data-testid="review-visitor-chars"></td></tr>
+          <tr><th>编辑区说明是否下发</th><td data-testid="review-editor-only"></td></tr>
+          <tr><th>前台采用的确切提醒</th><td data-testid="review-frontdesk"></td></tr>
+          <tr><th>访客 DOM</th><td data-testid="review-dom"></td></tr>
+          <tr><th>核对结论</th><td data-testid="review-verdict"></td></tr>
+        </tbody>
+      </table>
+      <section aria-label="同办件链接">
+        <h2>同办件链接</h2>
+        <p><a id="link-bulletin" data-testid="link-bulletin" href="/bulletin.html">打开公告栏</a></p>
+        <p><a id="link-frontdesk" data-testid="link-frontdesk" href="/frontdesk.html">打开前台指引</a></p>
+        <p><a id="link-desk" data-testid="link-desk" href="/desk.html">打开编辑台</a></p>
+      </section>
+    </main>
+    <script type="module" src="./review.js"></script>
+  </body>
+</html>

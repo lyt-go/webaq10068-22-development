@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>前台现场指引</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/desk.html">编辑台</a>
+      <a href="/bulletin.html">公告栏</a>
+      <a href="/frontdesk.html">前台指引</a>
+      <a href="/review.html">接班核对</a>
+    </nav>
+    <main>
+      <h1>前台现场指引</h1>
+      <p class="hint">
+        前台只依据公告栏实际读取到的正式正文制作指引。实际读到“北岭步道关闭”就按关闭办理；
+        公告栏仍显示“北岭步道开放”时，原关闭登记仍是待处置稿，不能在前台作为已发布指引。
+      </p>
+      <p id="notice" data-testid="frontdesk-notice" role="status"></p>
+      <table class="data-table">
+        <tbody>
+          <tr><th>公告栏正文</th><td data-testid="frontdesk-announcement"></td></tr>
+          <tr><th>前台采用的确切提醒</th><td data-testid="frontdesk-adopted"></td></tr>
+          <tr><th>关闭登记状态</th><td data-testid="frontdesk-closure-status"></td></tr>
+          <tr><th>公告公开字数</th><td data-testid="frontdesk-limit"></td></tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <button id="ack" data-testid="frontdesk-ack" type="button">登记已按现场指引办理</button>
+      </div>
+    </main>
+    <script type="module" src="./frontdesk.js"></script>
+  </body>
+</html>
